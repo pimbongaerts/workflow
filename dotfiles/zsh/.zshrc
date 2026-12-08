@@ -8,6 +8,11 @@ elif [ $USERNAME = "pbongaerts" ]; then
     ZSH_DOTFILE_PATH="/home/pbongaerts/workflow/dotfiles/zsh"
 fi
 
+# Make new files group-writable on deepsheep (shared reefscapegenomics folders)
+if [ $(hostname) = "deepsheep" ]; then
+    umask 002
+fi
+
 # Environmental variables
 echo "# ENVIRONMENTAL VARIABLES"
 source $ZSH_DOTFILE_PATH/.env
