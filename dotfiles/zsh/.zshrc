@@ -8,8 +8,8 @@ elif [ $USERNAME = "pbongaerts" ]; then
     ZSH_DOTFILE_PATH="/home/pbongaerts/workflow/dotfiles/zsh"
 fi
 
-# Make new files group-writable on deepsheep (shared reefscapegenomics folders)
-if [ $(hostname) = "deepsheep" ]; then
+# Make new files group-writable on lab servers (shared reefscapegenomics folders)
+if [ $(hostname) = "deepsheep" ] || [ $(hostname) = "deepsquid" ]; then
     umask 002
 fi
 
