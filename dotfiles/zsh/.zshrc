@@ -1,9 +1,16 @@
-if [ $(hostname) = "mdizg-pim" ] || [ $(hostname) = "mlres-pim" ]; then
+if [ $(hostname) = "mlizg-pim" ] || [ $(hostname) = "mlres-pim" ]; then
     ZSH_DOTFILE_PATH="/Users/pbongaerts/Github/workflow/dotfiles/zsh"
+elif [ $(hostname) = "deepkat" ] || [ $(hostname) = "shipcontainer" ] ; then
+	ZSH_DOTFILE_PATH="/home/pbongaerts/Github/workflow/dotfiles/zsh"
 elif [ $USERNAME = "deepcat" ]; then
     ZSH_DOTFILE_PATH="/home/deepcat/workflow/dotfiles/zsh"
 elif { [ "$(hostname)" = "deepsquid" ] || [ "$(hostname)" = "deepsheep" ]; } && [ "$USERNAME" = "pbongaerts" ]; then
     ZSH_DOTFILE_PATH="/home/pbongaerts/workflow/dotfiles/zsh"
+fi
+
+# Make new files group-writable on lab servers (shared reefscapegenomics folders)
+if [ $(hostname) = "deepsheep" ] || [ $(hostname) = "deepsquid" ]; then
+    umask 002
 fi
 
 # Environmental variables
@@ -27,20 +34,8 @@ source $ZSH_DOTFILE_PATH/.aliases
 echo "# FUNCTIONS"
 source $ZSH_DOTFILE_PATH/.functions
 
-if [ $(hostname) = "mdizg-pim" ] || [ $(hostname) = "mlres-pim" ]; then
-	echo "# CONDA"
-	# >>> conda initialize >>>
-	# !! Contents within this block are managed by 'conda init' !!
-	__conda_setup="$('/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-	if [ $? -eq 0 ]; then
-	    eval "$__conda_setup"
-	else
-	    if [ -f "/miniconda3/etc/profile.d/conda.sh" ]; then
-	        . "/miniconda3/etc/profile.d/conda.sh"
-	    else
-	        export PATH="/miniconda3/bin:$PATH"
-	    fi
-	fi
-	unset __conda_setup
-	# <<< conda initialize <<<
+# Load Conda (manual)
+if [[ $- == *i* ]]; then
+  source "$ZSH_DOTFILE_PATH/.conda_init"
 fi
+export PATH="$HOME/.local/bin:$PATH"
